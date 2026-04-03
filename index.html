@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NovaFit — The Future on Your Wrist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,300;0,600;0,700;0,900;1,700&family=Barlow:wght@300;400;500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink:       #08090c;
+  --void:      #0b0d11;
+  --graphite:  #111318;
+  --slate:     #181c24;
+  --steel:     #232834;
+  --silver:    #8c95a8;
+  --silver-lt: #c4cad6;
+  --white:     #edf1f7;
+  --white-dim: rgba(237,241,247,0.55);
+  --white-xs:  rgba(237,241,247,0.07);
+  --neon:      #39ff7e;
+  --neon-dim:  rgba(57,255,126,0.55);
+  --neon-glow: rgba(57,255,126,0.18);
+  --blue:      #1a6cff;
+  --blue-dim:  rgba(26,108,255,0.2);
+  --border:    rgba(57,255,126,0.12);
+  --border-s:  rgba(237,241,247,0.08);
+  --card:      rgba(17,19,24,0.92);
+  --font-d:    'Barlow Condensed', sans-serif;
+  --font-b:    'Barlow', sans-serif;
+  --font-m:    'Share Tech Mono', monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--white);font-family:var(--font-b);overflow-x:hidden}
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:var(--void)}
+::-webkit-scrollbar-thumb{background:var(--neon);border-radius:2px}
+img{display:block;max-width:100%}
+a{text-decoration:none;color:inherit}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1rem 5vw;
+  background:rgba(8,9,12,0.82);
+  backdrop-filter:blur(22px);
+  border-bottom:1px solid var(--border);
+}
+.logo{
+  font-family:var(--font-d);font-size:1.55rem;font-weight:900;
+  letter-spacing:0.12em;text-transform:uppercase;
+  display:flex;align-items:center;gap:0.4rem;
+}
+.logo-dot{
+  width:8px;height:8px;border-radius:50%;
+  background:var(--neon);box-shadow:0 0 10px var(--neon);
+  animation:pulse-dot 2s ease-in-out infinite;
+}
+@keyframes pulse-dot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
+.nav-links{display:flex;gap:2.2rem;list-style:none}
+.nav-links a{
+  font-size:.78rem;font-weight:600;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--white-dim);transition:color .25s;
+}
+.nav-links a:hover{color:var(--neon)}
+.nav-right{display:flex;gap:.7rem;align-items:center}
+.btn-sm-ghost{
+  padding:.45rem 1.1rem;background:transparent;
+  border:1px solid var(--border-s);border-radius:3px;
+  color:var(--white-dim);font-family:var(--font-b);font-size:.75rem;
+  font-weight:600;letter-spacing:.08em;cursor:pointer;transition:all .25s;
+}
+.btn-sm-ghost:hover{border-color:var(--neon);color:var(--neon)}
+.btn-sm{
+  padding:.45rem 1.2rem;
+  background:var(--neon);border:none;border-radius:3px;
+  color:var(--ink);font-family:var(--font-b);font-size:.75rem;
+  font-weight:700;letter-spacing:.08em;cursor:pointer;transition:all .25s;
+}
+.btn-sm:hover{box-shadow:0 0 18px var(--neon-dim);transform:translateY(-1px)}
+
+/* ── HERO ── */
+#hero{
+  min-height:100vh;
+  display:grid;grid-template-columns:1fr 1fr;
+  align-items:center;gap:2rem;
+  padding:0 5vw;padding-top:80px;
+  position:relative;overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 65% 70% at 70% 50%,rgba(57,255,126,.06) 0%,transparent 65%),
+    radial-gradient(ellipse 50% 60% at 15% 85%,rgba(26,108,255,.07) 0%,transparent 55%),
+    linear-gradient(180deg,var(--ink) 0%,var(--graphite) 100%);
+  z-index:0;
+}
+.hero-grid{
+  position:absolute;inset:0;z-index:0;
+  background-image:
+    linear-gradient(rgba(57,255,126,.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(57,255,126,.025) 1px,transparent 1px);
+  background-size:50px 50px;
+}
+.hero-content{position:relative;z-index:2}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:.6rem;
+  font-family:var(--font-m);font-size:.65rem;
+  color:var(--neon);letter-spacing:.2em;text-transform:uppercase;
+  margin-bottom:1.6rem;
+}
+.hero-eyebrow::before{content:'';width:28px;height:1px;background:var(--neon)}
+h1.hero-title{
+  font-family:var(--font-d);
+  font-size:clamp(3.2rem,6vw,6.8rem);
+  font-weight:900;line-height:.95;
+  letter-spacing:.02em;text-transform:uppercase;
+  margin-bottom:1.6rem;
+}
+.hero-title .accent{
+  display:block;
+  -webkit-text-stroke:1px var(--neon);
+  color:transparent;
+  text-shadow:0 0 40px rgba(57,255,126,.3);
+}
+.hero-sub{
+  font-size:1rem;font-weight:300;color:var(--white-dim);
+  max-width:440px;line-height:1.75;margin-bottom:2.5rem;
+}
+.hero-ctas{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-primary{
+  padding:.9rem 2.4rem;
+  background:var(--neon);border:none;border-radius:3px;
+  color:var(--ink);font-family:var(--font-b);
+  font-weight:700;font-size:.88rem;letter-spacing:.1em;
+  text-transform:uppercase;cursor:pointer;transition:all .3s;
+  position:relative;overflow:hidden;
+}
+.btn-primary::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent);
+  transform:translateX(-100%);transition:transform .5s;
+}
+.btn-primary:hover{box-shadow:0 0 30px var(--neon-dim);transform:translateY(-2px)}
+.btn-primary:hover::after{transform:translateX(100%)}
+.btn-outline{
+  padding:.9rem 2.4rem;background:transparent;
+  border:1px solid rgba(237,241,247,.2);border-radius:3px;
+  color:var(--white);font-family:var(--font-b);
+  font-weight:600;font-size:.88rem;letter-spacing:.1em;
+  text-transform:uppercase;cursor:pointer;transition:all .3s;
+}
+.btn-outline:hover{border-color:var(--neon);color:var(--neon)}
+.hero-kpis{
+  display:flex;gap:2.5rem;margin-top:3rem;
+  padding-top:2rem;border-top:1px solid var(--border);
+  flex-wrap:wrap;
+}
+.kpi-num{
+  font-family:var(--font-d);font-size:2.2rem;font-weight:700;
+  line-height:1;
+  background:linear-gradient(90deg,var(--white),var(--neon));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.kpi-label{font-size:.72rem;color:var(--silver);letter-spacing:.08em;margin-top:.2rem}
+
+/* hero visual */
+.hero-visual{
+  position:relative;z-index:2;
+  display:flex;justify-content:center;align-items:center;
+}
+.hero-glow{
+  position:absolute;
+  width:480px;height:480px;border-radius:50%;
+  background:radial-gradient(circle,rgba(57,255,126,.12) 0%,transparent 70%);
+  animation:breathe 5s ease-in-out infinite;
+}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.hero-watch{
+  position:relative;z-index:2;
+  animation:levitate 7s ease-in-out infinite;
+}
+@keyframes levitate{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
+.hero-watch img{
+  width:min(400px,80vw);
+  filter:drop-shadow(0 30px 60px rgba(57,255,126,.2)) drop-shadow(0 0 80px rgba(26,108,255,.15));
+}
+.hero-ring{
+  position:absolute;border-radius:50%;
+  border:1px solid rgba(57,255,126,.08);
+}
+.hr1{width:460px;height:460px;animation:spin-cw 30s linear infinite}
+.hr2{width:360px;height:360px;border-style:dashed;border-color:rgba(57,255,126,.05);animation:spin-ccw 20s linear infinite}
+@keyframes spin-cw{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes spin-ccw{from{transform:rotate(0)}to{transform:rotate(-360deg)}}
+.ring-pip{
+  position:absolute;width:8px;height:8px;border-radius:50%;
+  top:0;left:50%;transform:translate(-50%,-50%);
+}
+.pip-green{background:var(--neon);box-shadow:0 0 10px var(--neon)}
+.pip-blue{background:var(--blue);box-shadow:0 0 10px var(--blue)}
+
+/* ── SHARED ── */
+section{padding:6rem 5vw;position:relative;z-index:2}
+.sec-tag{
+  font-family:var(--font-m);font-size:.65rem;
+  color:var(--neon);letter-spacing:.22em;text-transform:uppercase;
+  display:block;margin-bottom:.7rem;
+}
+.sec-title{
+  font-family:var(--font-d);
+  font-size:clamp(2rem,3.5vw,3.4rem);
+  font-weight:700;line-height:1.05;
+  letter-spacing:.04em;text-transform:uppercase;margin-bottom:.8rem;
+}
+.sec-sub{
+  font-size:.97rem;color:var(--white-dim);
+  font-weight:300;line-height:1.75;max-width:500px;
+}
+.sec-head{margin-bottom:3.5rem}
+.sec-head.center{text-align:center}
+.sec-head.center .sec-sub{margin:0 auto}
+.divider{
+  width:50px;height:2px;border-radius:2px;
+  background:linear-gradient(90deg,var(--neon),var(--blue));
+  margin:.7rem 0 1.5rem;
+}
+.divider.center{margin:.7rem auto 1.5rem}
+
+/* ── FEATURES ── */
+#features{background:var(--graphite)}
+.features-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:1px;
+  border:1px solid var(--border);border-radius:8px;overflow:hidden;
+}
+.feat-card{
+  background:var(--card);padding:2.2rem 1.8rem;
+  position:relative;overflow:hidden;transition:all .4s;
+}
+.feat-card::before{
+  content:'';position:absolute;
+  inset:0;background:linear-gradient(135deg,rgba(57,255,126,.04),transparent);
+  opacity:0;transition:opacity .4s;
+}
+.feat-card:hover{background:rgba(17,19,24,.98)}
+.feat-card:hover::before{opacity:1}
+.feat-card::after{
+  content:'';position:absolute;
+  top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--neon),transparent);
+  transform:scaleX(0);transform-origin:left;transition:transform .5s;
+}
+.feat-card:hover::after{transform:scaleX(1)}
+.feat-icon{
+  width:48px;height:48px;border-radius:10px;
+  border:1px solid var(--border);
+  background:var(--white-xs);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.4rem;margin-bottom:1.4rem;transition:all .3s;
+}
+.feat-card:hover .feat-icon{
+  border-color:var(--neon);
+  box-shadow:0 0 20px var(--neon-glow);
+}
+.feat-title{font-size:.95rem;font-weight:600;margin-bottom:.4rem;letter-spacing:.02em}
+.feat-desc{font-size:.82rem;color:var(--white-dim);line-height:1.65;font-weight:300}
+
+/* ── SHOWCASE ── */
+#showcase{
+  background:linear-gradient(180deg,var(--ink) 0%,var(--slate) 50%,var(--ink) 100%);
+}
+.showcase-wrap{
+  display:grid;grid-template-columns:1.1fr 1fr;
+  gap:5rem;align-items:center;
+}
+.showcase-imgs{
+  display:grid;grid-template-columns:1fr 1fr;gap:.9rem;
+}
+.sc-img{
+  border-radius:8px;overflow:hidden;border:1px solid var(--border);
+  position:relative;aspect-ratio:3/4;transition:all .4s;
+}
+.sc-img:first-child{grid-column:1/-1;aspect-ratio:16/7}
+.sc-img:hover{border-color:rgba(57,255,126,.3);transform:scale(1.02)}
+.sc-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.sc-img:hover img{transform:scale(1.06)}
+.sc-img .sc-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(57,255,126,.07),rgba(26,108,255,.04));
+  pointer-events:none;
+}
+.showcase-points{display:flex;flex-direction:column;gap:0}
+.sp-item{
+  display:flex;gap:1.2rem;padding:1.5rem 0;
+  border-bottom:1px solid var(--border-s);
+  transition:padding-left .3s;cursor:default;
+}
+.sp-item:last-child{border-bottom:none}
+.sp-item:hover{padding-left:.5rem}
+.sp-num{
+  font-family:var(--font-d);font-size:2.8rem;font-weight:900;
+  color:rgba(57,255,126,.1);line-height:1;min-width:2rem;
+  transition:color .3s;
+}
+.sp-item:hover .sp-num{color:rgba(57,255,126,.2)}
+.sp-ttl{font-size:.95rem;font-weight:600;margin-bottom:.3rem}
+.sp-desc{font-size:.82rem;color:var(--white-dim);line-height:1.65;font-weight:300}
+
+/* ── HEALTH ── */
+#health{background:var(--graphite)}
+.health-layout{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:4rem;align-items:center;
+}
+.health-metrics{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.metric-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:10px;padding:1.6rem 1.4rem;
+  position:relative;overflow:hidden;transition:all .35s;
+}
+.metric-card:hover{
+  border-color:rgba(57,255,126,.3);
+  transform:translateY(-4px);
+  box-shadow:0 16px 40px rgba(0,0,0,.4);
+}
+.metric-icon{font-size:1.8rem;margin-bottom:.8rem}
+.metric-value{
+  font-family:var(--font-d);font-size:2rem;font-weight:700;
+  line-height:1;
+  background:linear-gradient(90deg,var(--white),var(--neon));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  margin-bottom:.2rem;
+}
+.metric-label{font-size:.72rem;color:var(--silver);letter-spacing:.08em}
+.metric-bar{
+  height:3px;background:var(--white-xs);
+  border-radius:2px;overflow:hidden;margin-top:1rem;
+}
+.metric-fill{
+  height:100%;border-radius:2px;
+  background:linear-gradient(90deg,var(--neon),var(--blue));
+  animation:bar-grow 2s ease forwards;
+}
+@keyframes bar-grow{from{width:0}}
+.health-visual{
+  display:flex;justify-content:center;align-items:center;
+  position:relative;
+}
+.health-visual img{
+  width:min(360px,100%);
+  filter:drop-shadow(0 20px 50px rgba(57,255,126,.18));
+  animation:levitate 8s ease-in-out infinite;
+}
+.health-pulse{
+  position:absolute;border-radius:50%;
+  border:1px solid rgba(57,255,126,.12);
+}
+.hp1{width:380px;height:380px}
+.hp2{width:300px;height:300px;border-color:rgba(26,108,255,.1)}
+
+/* ── SMART FEATURES ── */
+#smart{
+  background:linear-gradient(135deg,var(--ink),var(--slate));
+}
+.smart-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:1.2rem;
+}
+.smart-card{
+  background:var(--card);border:1px solid var(--border-s);
+  border-radius:10px;padding:2rem 1.6rem;
+  transition:all .4s;position:relative;overflow:hidden;
+}
+.smart-card::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--neon),var(--blue));
+  transform:scaleX(0);transition:transform .4s;
+}
+.smart-card:hover{border-color:rgba(57,255,126,.25);transform:translateY(-5px)}
+.smart-card:hover::after{transform:scaleX(1)}
+.smart-icon{font-size:2.2rem;margin-bottom:1rem}
+.smart-title{font-size:.95rem;font-weight:600;margin-bottom:.4rem}
+.smart-desc{font-size:.82rem;color:var(--white-dim);line-height:1.65;font-weight:300}
+
+/* ── REVIEWS ── */
+#reviews{background:var(--void)}
+.reviews-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
+  gap:1.2rem;
+}
+.review-card{
+  background:var(--card);border:1px solid var(--border-s);
+  border-radius:10px;padding:1.8rem;transition:all .4s;
+  position:relative;overflow:hidden;
+}
+.review-card::before{
+  content:'"';position:absolute;top:.8rem;right:1.2rem;
+  font-family:var(--font-d);font-size:5rem;font-weight:900;
+  color:rgba(57,255,126,.05);line-height:1;pointer-events:none;
+}
+.review-card:hover{
+  border-color:rgba(57,255,126,.2);
+  transform:translateY(-4px);
+  box-shadow:0 18px 50px rgba(0,0,0,.45);
+}
+.stars{color:#ffd60a;font-size:.82rem;letter-spacing:.1em;margin-bottom:.9rem}
+.review-text{
+  font-size:.88rem;color:var(--white-dim);line-height:1.8;
+  font-style:italic;font-weight:300;margin-bottom:1.4rem;
+}
+.reviewer{display:flex;align-items:center;gap:.8rem}
+.rav{
+  width:38px;height:38px;border-radius:50%;
+  border:1px solid var(--border);
+  background:linear-gradient(135deg,var(--steel),var(--slate));
+  display:flex;align-items:center;justify-content:center;
+  font-size:.9rem;
+}
+.rname{font-size:.85rem;font-weight:600}
+.rtag{font-size:.7rem;color:var(--neon);font-family:var(--font-m);margin-top:.1rem}
+
+/* ── SPECS ── */
+#specs{background:var(--graphite)}
+.specs-wrap{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:5rem;align-items:center;
+}
+.specs-table{width:100%}
+.spec-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1.1rem 0;border-bottom:1px solid var(--border-s);
+  transition:padding-left .3s;
+}
+.spec-row:last-child{border-bottom:none}
+.spec-row:hover{padding-left:.4rem}
+.spec-key{font-size:.82rem;color:var(--silver);letter-spacing:.06em;font-weight:300}
+.spec-val{font-family:var(--font-m);font-size:.82rem;color:var(--neon)}
+.specs-vis{text-align:center;position:relative}
+.specs-vis img{
+  width:min(340px,100%);
+  filter:drop-shadow(0 20px 50px rgba(57,255,126,.15));
+}
+.specs-bg-circle{
+  position:absolute;border-radius:50%;
+  border:1px solid var(--border);
+  top:50%;left:50%;transform:translate(-50%,-50%);
+}
+.sbc1{width:360px;height:360px}
+.sbc2{width:280px;height:280px;border-style:dashed;border-color:rgba(26,108,255,.1)}
+
+/* ── GALLERY ── */
+#gallery{background:var(--ink)}
+.gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:.9rem;
+}
+.g-item{
+  border-radius:8px;overflow:hidden;
+  border:1px solid var(--border-s);
+  position:relative;cursor:pointer;transition:all .4s;
+}
+.g-item:nth-child(1){grid-column:1/3;aspect-ratio:16/7}
+.g-item:nth-child(5){grid-column:2/4;aspect-ratio:16/7}
+.g-item{aspect-ratio:4/3}
+.g-item img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.g-item:hover img{transform:scale(1.07)}
+.g-item:hover{
+  border-color:rgba(57,255,126,.3);
+  box-shadow:0 0 28px rgba(57,255,126,.1);
+}
+.g-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(8,9,12,.65),transparent);
+  opacity:0;transition:opacity .3s;
+}
+.g-item:hover .g-overlay{opacity:1}
+
+/* ── PRICING ── */
+#pricing{background:var(--graphite);text-align:center}
+.pricing-row{
+  display:flex;justify-content:center;
+  gap:1.2rem;flex-wrap:wrap;margin-top:1rem;
+}
+.price-card{
+  background:var(--card);border:1px solid var(--border-s);
+  border-radius:12px;padding:2.4rem 2rem;
+  flex:1;min-width:260px;max-width:310px;
+  position:relative;transition:all .4s;
+}
+.price-card.hero-card{
+  border-color:var(--neon);
+  background:linear-gradient(160deg,rgba(17,19,24,.98),rgba(57,255,126,.04));
+  box-shadow:0 0 50px rgba(57,255,126,.08);
+}
+.price-card:hover{transform:translateY(-6px)}
+.price-card.hero-card:hover{box-shadow:0 22px 60px rgba(57,255,126,.15)}
+.price-badge{
+  position:absolute;top:-13px;left:50%;transform:translateX(-50%);
+  background:linear-gradient(90deg,var(--neon),var(--blue));
+  color:var(--ink);font-family:var(--font-m);
+  font-size:.6rem;font-weight:700;letter-spacing:.15em;
+  padding:.28rem 1rem;border-radius:50px;white-space:nowrap;
+}
+.price-tier{
+  font-family:var(--font-m);font-size:.7rem;color:var(--silver);
+  letter-spacing:.15em;margin-bottom:1.5rem;
+}
+.price-amount{
+  display:flex;align-items:flex-start;gap:.2rem;
+  justify-content:center;margin-bottom:.3rem;
+}
+.price-dollar{
+  font-family:var(--font-d);font-size:1.3rem;font-weight:700;
+  color:var(--silver);margin-top:.6rem;
+}
+.price-num{
+  font-family:var(--font-d);font-size:3.8rem;font-weight:900;line-height:1;
+}
+.price-card.hero-card .price-num{
+  background:linear-gradient(90deg,var(--neon),#0ef);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.price-period{font-size:.78rem;color:var(--silver);margin-bottom:2rem;font-weight:300}
+.price-perks{list-style:none;margin-bottom:2rem;text-align:left}
+.price-perks li{
+  font-size:.84rem;color:var(--white-dim);
+  padding:.52rem 0;border-bottom:1px solid var(--border-s);
+  display:flex;gap:.6rem;align-items:center;font-weight:400;
+}
+.price-perks li .chk{color:var(--neon);font-weight:700}
+.price-perks li .no{opacity:.25}
+
+/* ── NEWSLETTER ── */
+#newsletter{
+  background:
+    linear-gradient(135deg,rgba(57,255,126,.06),rgba(26,108,255,.04));
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  text-align:center;
+}
+.nl-wrap{max-width:560px;margin:0 auto}
+.nl-form{display:flex;gap:.8rem;margin-top:2rem;flex-wrap:wrap;justify-content:center}
+.nl-input{
+  flex:1;min-width:230px;
+  padding:.85rem 1.4rem;
+  background:rgba(237,241,247,.05);
+  border:1px solid var(--border-s);border-radius:3px;
+  color:var(--white);font-family:var(--font-b);font-size:.9rem;
+  outline:none;transition:border-color .3s;
+}
+.nl-input::placeholder{color:rgba(237,241,247,.25)}
+.nl-input:focus{border-color:var(--neon)}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--void);padding:3rem 5vw 2rem;
+  border-top:1px solid var(--border);position:relative;z-index:2;
+}
+.footer-top{
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:3rem;padding-bottom:2.5rem;border-bottom:1px solid var(--border-s);
+}
+.footer-brand p{
+  font-size:.83rem;color:var(--white-dim);line-height:1.7;
+  max-width:260px;font-weight:300;margin-top:.8rem;
+}
+.f-col h4{
+  font-family:var(--font-d);font-size:.72rem;letter-spacing:.15em;
+  text-transform:uppercase;margin-bottom:1.1rem;color:var(--silver-lt);
+}
+.f-col ul{list-style:none;display:flex;flex-direction:column;gap:.55rem}
+.f-col ul a{
+  font-size:.83rem;color:var(--white-dim);transition:color .25s;font-weight:300;
+}
+.f-col ul a:hover{color:var(--neon)}
+.social-row{display:flex;gap:.6rem;margin-top:1.4rem}
+.soc{
+  width:33px;height:33px;border:1px solid var(--border-s);
+  border-radius:6px;display:flex;align-items:center;justify-content:center;
+  font-size:.78rem;color:var(--silver);cursor:pointer;
+  text-decoration:none;transition:all .25s;
+}
+.soc:hover{border-color:var(--neon);color:var(--neon)}
+.footer-bottom{
+  display:flex;justify-content:space-between;align-items:center;
+  padding-top:1.5rem;flex-wrap:wrap;gap:1rem;
+}
+.footer-copy{font-size:.76rem;color:rgba(237,241,247,.22);font-weight:300}
+.footer-legal{display:flex;gap:1.5rem}
+.footer-legal a{
+  font-size:.76rem;color:rgba(237,241,247,.22);
+  text-decoration:none;transition:color .25s;
+}
+.footer-legal a:hover{color:var(--white-dim)}
+
+/* ── REVEAL ANIMATION ── */
+.reveal{opacity:0;transform:translateY(24px);transition:all .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:920px){
+  #hero{grid-template-columns:1fr;text-align:center;padding-top:100px}
+  .hero-content{order:2}
+  .hero-visual{order:1}
+  .hero-sub{margin:0 auto 2.5rem}
+  .hero-ctas{justify-content:center}
+  .hero-kpis{justify-content:center}
+  .showcase-wrap{grid-template-columns:1fr}
+  .health-layout{grid-template-columns:1fr}
+  .health-visual{order:-1}
+  .specs-wrap{grid-template-columns:1fr}
+  .footer-top{grid-template-columns:1fr 1fr}
+  .gallery-grid{grid-template-columns:1fr 1fr}
+  .g-item:nth-child(1),.g-item:nth-child(5){grid-column:auto;aspect-ratio:4/3}
+  .nav-links{display:none}
+  .btn-sm-ghost{display:none}
+  .hr1,.hr2,.hero-glow{display:none}
+}
+@media(max-width:600px){
+  section{padding:4rem 5vw}
+  .health-metrics{grid-template-columns:1fr 1fr}
+  .footer-top{grid-template-columns:1fr}
+  .gallery-grid{grid-template-columns:1fr}
+  .price-card{min-width:unset}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="topnav">
+  <div class="logo"><span class="logo-dot"></span>NovaFit</div>
+  <ul class="nav-links">
+    <li><a href="#features">Features</a></li>
+    <li><a href="#health">Health</a></li>
+    <li><a href="#smart">Smart</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="btn-sm-ghost">Sign In</button>
+    <button class="btn-sm" onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'})">Shop Now</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+
+  <div class="hero-content reveal">
+    <span class="hero-eyebrow">NovaFit Gen 3 — 2025</span>
+    <h1 class="hero-title">
+      The Future<br>
+      <span class="accent">On Your</span>
+      Wrist
+    </h1>
+    <p class="hero-sub">A smartwatch engineered for peak performance. Real-time health tracking, seamless connectivity, and 7-day battery life — wrapped in aerospace aluminum.</p>
+    <div class="hero-ctas">
+      <button class="btn-primary" onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'})">Shop Now — $299</button>
+      <button class="btn-outline" onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">Explore Features</button>
+    </div>
+    <div class="hero-kpis">
+      <div>
+        <div class="kpi-num">7 Days</div>
+        <div class="kpi-label">Battery Life</div>
+      </div>
+      <div>
+        <div class="kpi-num">100m</div>
+        <div class="kpi-label">Water Resistant</div>
+      </div>
+      <div>
+        <div class="kpi-num">50+</div>
+        <div class="kpi-label">Health Sensors</div>
+      </div>
+      <div>
+        <div class="kpi-num">4.9★</div>
+        <div class="kpi-label">User Rating</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-glow"></div>
+    <div class="hero-ring hr1"><div class="ring-pip pip-green"></div></div>
+    <div class="hero-ring hr2"><div class="ring-pip pip-blue"></div></div>
+    <div class="hero-watch">
+      <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=700&q=90&fit=crop" alt="NovaFit Smart Watch" />
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="sec-head center">
+    <span class="sec-tag">Core Technology</span>
+    <h2 class="sec-title">Built to Perform</h2>
+    <div class="divider center"></div>
+    <p class="sec-sub">Every sensor meticulously calibrated. Every feature thoughtfully designed to elevate your everyday life.</p>
+  </div>
+  <div class="features-grid reveal">
+    <div class="feat-card">
+      <div class="feat-icon">❤️</div>
+      <div class="feat-title">Heart Rate Monitoring</div>
+      <p class="feat-desc">Continuous optical heart rate sensor with ECG capabilities. Detect irregularities before they become problems.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">🌙</div>
+      <div class="feat-title">Sleep Tracking</div>
+      <p class="feat-desc">Advanced sleep stage analysis — REM, deep, and light sleep tracked with SpO2 monitoring throughout the night.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">🏃</div>
+      <div class="feat-title">Fitness Tracking</div>
+      <p class="feat-desc">80+ sport modes with auto-detection. Real-time coaching, VO2 max estimation, and recovery time guidance.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">📳</div>
+      <div class="feat-title">Smart Notifications</div>
+      <p class="feat-desc">Calls, texts, emails, and app alerts delivered instantly with haptic feedback and quick-reply options.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">📍</div>
+      <div class="feat-title">Built-in GPS</div>
+      <p class="feat-desc">Multi-band GPS with GLONASS and Galileo support. Route mapping, elevation tracking, and live pace metrics.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">💧</div>
+      <div class="feat-title">Water Resistant</div>
+      <p class="feat-desc">100m water resistance rating. Swim tracking with stroke recognition, lap counting, and SWOLF score.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SHOWCASE -->
+<section id="showcase">
+  <div class="showcase-wrap">
+    <div class="showcase-imgs reveal">
+      <div class="sc-img">
+        <img src="https://images.unsplash.com/photo-1434494878577-86c23bcb06b9?w=900&q=85&fit=crop" alt="NovaFit showcase main" />
+        <div class="sc-overlay"></div>
+      </div>
+      <div class="sc-img">
+        <img src="https://images.unsplash.com/photo-1617625802912-cde586faf331?w=500&q=85&fit=crop" alt="NovaFit detail view" />
+        <div class="sc-overlay"></div>
+      </div>
+      <div class="sc-img">
+        <img src="https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?w=500&q=85&fit=crop" alt="NovaFit lifestyle" />
+        <div class="sc-overlay"></div>
+      </div>
+    </div>
+    <div class="reveal" style="transition-delay:.1s">
+      <span class="sec-tag">Product Design</span>
+      <h2 class="sec-title">Every Angle, Perfected</h2>
+      <div class="divider"></div>
+      <div class="showcase-points">
+        <div class="sp-item">
+          <div class="sp-num">01</div>
+          <div>
+            <div class="sp-ttl">AMOLED Always-On Display</div>
+            <p class="sp-desc">1.45" 454×454 AMOLED display with 2000 nits peak brightness. Crystal clear under direct sunlight.</p>
+          </div>
+        </div>
+        <div class="sp-item">
+          <div class="sp-num">02</div>
+          <div>
+            <div class="sp-ttl">Aerospace Aluminum Case</div>
+            <p class="sp-desc">Grade 5 titanium and aluminum alloy construction. Lightweight at 32g yet built to survive every adventure.</p>
+          </div>
+        </div>
+        <div class="sp-item">
+          <div class="sp-num">03</div>
+          <div>
+            <div class="sp-ttl">Sapphire Crystal Glass</div>
+            <p class="sp-desc">Anti-reflective sapphire glass — scratch-resistant and virtually unbreakable for daily wear and sport.</p>
+          </div>
+        </div>
+        <div class="sp-item">
+          <div class="sp-num">04</div>
+          <div>
+            <div class="sp-ttl">Customizable Bands</div>
+            <p class="sp-desc">Magnetic quick-release band system. Switch between sport silicone, woven nylon, or leather in seconds.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HEALTH -->
+<section id="health">
+  <div class="health-layout">
+    <div class="reveal">
+      <span class="sec-tag">Health & Fitness</span>
+      <h2 class="sec-title">Your Body, Data-Driven</h2>
+      <div class="divider"></div>
+      <p class="sec-sub" style="margin-bottom:2.5rem">Real-time biometric data keeps you informed, motivated, and in control of your health — 24 hours a day.</p>
+      <div class="health-metrics">
+        <div class="metric-card">
+          <div class="metric-icon">🚶</div>
+          <div class="metric-value">12,480</div>
+          <div class="metric-label">Steps Today</div>
+          <div class="metric-bar"><div class="metric-fill" style="width:83%"></div></div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon">🔥</div>
+          <div class="metric-value">648</div>
+          <div class="metric-label">Calories Burned</div>
+          <div class="metric-bar"><div class="metric-fill" style="width:72%"></div></div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon">😴</div>
+          <div class="metric-value">7h 42m</div>
+          <div class="metric-label">Sleep Score</div>
+          <div class="metric-bar"><div class="metric-fill" style="width:92%;background:linear-gradient(90deg,#7c3aed,#06b6d4)"></div></div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon">💓</div>
+          <div class="metric-value">68 BPM</div>
+          <div class="metric-label">Heart Rate</div>
+          <div class="metric-bar"><div class="metric-fill" style="width:60%;background:linear-gradient(90deg,#ef4444,#f97316)"></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="health-visual reveal" style="transition-delay:.12s">
+      <div class="health-pulse hp1"></div>
+      <div class="health-pulse hp2"></div>
+      <img src="https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=600&q=85&fit=crop" alt="NovaFit health tracking" />
+    </div>
+  </div>
+</section>
+
+<!-- SMART FEATURES -->
+<section id="smart">
+  <div class="sec-head center">
+    <span class="sec-tag">Smart Connectivity</span>
+    <h2 class="sec-title">Your World, Simplified</h2>
+    <div class="divider center"></div>
+    <p class="sec-sub">Seamlessly connected to your phone, your home, and your life.</p>
+  </div>
+  <div class="smart-grid reveal">
+    <div class="smart-card">
+      <div class="smart-icon">📞</div>
+      <div class="smart-title">Call & Message Alerts</div>
+      <p class="smart-desc">Answer calls, read messages, and send quick replies directly from your wrist with built-in microphone and speaker.</p>
+    </div>
+    <div class="smart-card">
+      <div class="smart-icon">🎵</div>
+      <div class="smart-title">Music Control</div>
+      <p class="smart-desc">Control Spotify, Apple Music, and more from your watch. Store 4GB of offline music for runs without your phone.</p>
+    </div>
+    <div class="smart-card">
+      <div class="smart-icon">🌤️</div>
+      <div class="smart-title">Weather Updates</div>
+      <p class="smart-desc">Hyper-local real-time weather with hourly forecasts, UV index, and storm alerts — all on your wrist.</p>
+    </div>
+    <div class="smart-card">
+      <div class="smart-icon">🤖</div>
+      <div class="smart-title">Voice Assistant</div>
+      <p class="smart-desc">Full Siri, Google Assistant, and Amazon Alexa integration. Set reminders, send messages, and control smart home devices.</p>
+    </div>
+    <div class="smart-card">
+      <div class="smart-icon">💳</div>
+      <div class="smart-title">Contactless Payments</div>
+      <p class="smart-desc">NFC-powered Apple Pay and Google Pay support. Leave your wallet at home and pay with a flick of the wrist.</p>
+    </div>
+    <div class="smart-card">
+      <div class="smart-icon">🔔</div>
+      <div class="smart-title">App Ecosystem</div>
+      <p class="smart-desc">Access hundreds of third-party apps. Navigation, productivity, fitness, and lifestyle apps all optimized for NovaFit.</p>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="sec-head center">
+    <span class="sec-tag">User Reviews</span>
+    <h2 class="sec-title">Trusted by Thousands</h2>
+    <div class="divider center"></div>
+    <p class="sec-sub">Real people, real results. Here's what NovaFit users are saying worldwide.</p>
+  </div>
+  <div class="reviews-grid reveal">
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">The battery life is genuinely incredible — I've been wearing it for 6 days straight and still at 25%. The heart rate accuracy matched my chest strap perfectly during training.</p>
+      <div class="reviewer">
+        <div class="rav">🧑</div>
+        <div><div class="rname">Marcus Webb</div><div class="rtag">// Triathlete</div></div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">I switched from Apple Watch and I'm never going back. The sleep tracking is incredibly detailed and the daily health reports have genuinely helped me improve my recovery.</p>
+      <div class="reviewer">
+        <div class="rav">👩</div>
+        <div><div class="rname">Aisha Patel</div><div class="rtag">// Fitness Coach</div></div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">Wearing it swimming every day — the 100m water resistance is no joke. Pool tracking is flawless and it automatically detected my stroke type within the first few laps.</p>
+      <div class="reviewer">
+        <div class="rav">🧑</div>
+        <div><div class="rname">Ryan Cho</div><div class="rtag">// Competitive Swimmer</div></div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★☆</div>
+      <p class="review-text">The build quality feels premium — the titanium case has zero scratches after 4 months of daily wear. The AMOLED display is vivid and the always-on mode barely touches battery life.</p>
+      <div class="reviewer">
+        <div class="rav">👩</div>
+        <div><div class="rname">Elena Marchetti</div><div class="rtag">// UX Designer</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPECS -->
+<section id="specs">
+  <div class="specs-wrap">
+    <div class="reveal">
+      <span class="sec-tag">Specifications</span>
+      <h2 class="sec-title">Under the Hood</h2>
+      <div class="divider"></div>
+      <table class="specs-table">
+        <tr class="spec-row"><td class="spec-key">Display</td><td class="spec-val">1.45" AMOLED, 454×454</td></tr>
+        <tr class="spec-row"><td class="spec-key">Brightness</td><td class="spec-val">2000 nits peak</td></tr>
+        <tr class="spec-row"><td class="spec-key">Processor</td><td class="spec-val">Nova X1 Dual-Core</td></tr>
+        <tr class="spec-row"><td class="spec-key">Battery Life</td><td class="spec-val">7 Days (Smart Mode)</td></tr>
+        <tr class="spec-row"><td class="spec-key">Charging Time</td><td class="spec-val">90 Min (Full Charge)</td></tr>
+        <tr class="spec-row"><td class="spec-key">Quick Charge</td><td class="spec-val">10 min → 1 Day</td></tr>
+        <tr class="spec-row"><td class="spec-key">Water Resistance</td><td class="spec-val">100m / 10 ATM</td></tr>
+        <tr class="spec-row"><td class="spec-key">GPS</td><td class="spec-val">Multi-Band GPS + GLONASS</td></tr>
+        <tr class="spec-row"><td class="spec-key">Sensors</td><td class="spec-val">50+ Biometric Sensors</td></tr>
+        <tr class="spec-row"><td class="spec-key">Compatibility</td><td class="spec-val">Android 8+ / iOS 14+</td></tr>
+        <tr class="spec-row"><td class="spec-key">Storage</td><td class="spec-val">4GB Music + 32GB Total</td></tr>
+        <tr class="spec-row"><td class="spec-key">Weight</td><td class="spec-val">32g (without band)</td></tr>
+      </table>
+    </div>
+    <div class="specs-vis reveal" style="transition-delay:.12s">
+      <div class="specs-bg-circle sbc1"></div>
+      <div class="specs-bg-circle sbc2"></div>
+      <img src="https://images.unsplash.com/photo-1551816230-ef5deaed4a26?w=600&q=85&fit=crop" alt="NovaFit specifications" />
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="sec-head center">
+    <span class="sec-tag">Product Gallery</span>
+    <h2 class="sec-title">Style in Every Light</h2>
+    <div class="divider center"></div>
+  </div>
+  <div class="gallery-grid reveal">
+    <div class="g-item">
+      <img src="https://images.unsplash.com/photo-1544117519-31a4b719223d?w=900&q=85&fit=crop" alt="NovaFit gallery 1" />
+      <div class="g-overlay"></div>
+    </div>
+    <div class="g-item">
+      <img src="https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=500&q=85&fit=crop" alt="NovaFit gallery 2" />
+      <div class="g-overlay"></div>
+    </div>
+    <div class="g-item">
+      <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&q=85&fit=crop" alt="NovaFit gallery 3" />
+      <div class="g-overlay"></div>
+    </div>
+    <div class="g-item">
+      <img src="https://images.unsplash.com/photo-1461141346587-763ab02bced9?w=500&q=85&fit=crop" alt="NovaFit gallery 4" />
+      <div class="g-overlay"></div>
+    </div>
+    <div class="g-item">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSFZe22iURKwH8l5QhnUvXhGwERYiBpGxJKFA&s" alt="NovaFit gallery 5" />
+      <div class="g-overlay"></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="sec-head center">
+    <span class="sec-tag">Choose Your NovaFit</span>
+    <h2 class="sec-title">Pick Your Edition</h2>
+    <div class="divider center"></div>
+    <p class="sec-sub">Every model ships with premium sport band, magnetic charger, and 2-year warranty.</p>
+  </div>
+  <div class="pricing-row reveal">
+    <div class="price-card">
+      <div class="price-tier">NOVAFIT STANDARD</div>
+      <div class="price-amount"><span class="price-dollar">$</span><span class="price-num">199</span></div>
+      <div class="price-period">Free shipping · 30-day returns</div>
+      <ul class="price-perks">
+        <li><span class="chk">✓</span> 1.38" AMOLED Display</li>
+        <li><span class="chk">✓</span> 5-Day Battery</li>
+        <li><span class="chk">✓</span> Heart Rate + SpO2</li>
+        <li><span class="chk">✓</span> 50m Water Resistant</li>
+        <li><span class="chk">✓</span> GPS Tracking</li>
+        <li><span class="no">✗</span> <span style="opacity:.35">ECG Monitor</span></li>
+        <li><span class="no">✗</span> <span style="opacity:.35">Music Storage</span></li>
+      </ul>
+      <button class="btn-outline" style="width:100%;border-radius:3px" onclick="alert('Added to cart!')">Buy Standard</button>
+    </div>
+
+    <div class="price-card hero-card">
+      <div class="price-badge">⚡ BEST SELLER</div>
+      <div class="price-tier">NOVAFIT PRO</div>
+      <div class="price-amount"><span class="price-dollar">$</span><span class="price-num">299</span></div>
+      <div class="price-period">Free shipping · 30-day returns</div>
+      <ul class="price-perks">
+        <li><span class="chk">✓</span> 1.45" AMOLED 2000 nits</li>
+        <li><span class="chk">✓</span> 7-Day Battery</li>
+        <li><span class="chk">✓</span> ECG + Heart Rate + SpO2</li>
+        <li><span class="chk">✓</span> 100m Water Resistant</li>
+        <li><span class="chk">✓</span> Multi-Band GPS</li>
+        <li><span class="chk">✓</span> ECG Monitor</li>
+        <li><span class="chk">✓</span> 4GB Music Storage</li>
+      </ul>
+      <button class="btn-primary" style="width:100%;border-radius:3px" onclick="alert('NovaFit Pro added to cart!')">Buy Pro — Best Value</button>
+    </div>
+
+    <div class="price-card">
+      <div class="price-tier">NOVAFIT ELITE</div>
+      <div class="price-amount"><span class="price-dollar">$</span><span class="price-num">449</span></div>
+      <div class="price-period">Free shipping · 30-day returns</div>
+      <ul class="price-perks">
+        <li><span class="chk">✓</span> 1.45" Sapphire AMOLED</li>
+        <li><span class="chk">✓</span> 10-Day Battery</li>
+        <li><span class="chk">✓</span> All Pro sensors + EEG</li>
+        <li><span class="chk">✓</span> 100m + Dive Mode</li>
+        <li><span class="chk">✓</span> Titanium Body</li>
+        <li><span class="chk">✓</span> ECG + Blood Glucose</li>
+        <li><span class="chk">✓</span> 32GB Total Storage</li>
+      </ul>
+      <button class="btn-outline" style="width:100%;border-radius:3px" onclick="alert('Elite pre-order placed!')">Pre-order Elite</button>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section id="newsletter">
+  <div class="nl-wrap reveal">
+    <span class="sec-tag" style="display:block;text-align:center">Stay Updated</span>
+    <h2 class="sec-title" style="text-align:center">Join the NovaFit Community</h2>
+    <div class="divider center"></div>
+    <p class="sec-sub" style="text-align:center;margin:0 auto">Get exclusive launch offers, firmware updates, fitness tips, and early access to new products.</p>
+    <div class="nl-form">
+      <input type="email" class="nl-input" placeholder="your@email.com" />
+      <button class="btn-primary" onclick="alert('You\'re subscribed! ⚡')">Subscribe Now</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="logo"><span class="logo-dot"></span>NovaFit</div>
+      <p>Engineering the future of personal health technology. Worn by over 100,000 athletes and professionals in 60 countries.</p>
+      <div class="social-row">
+        <a class="soc" href="#" title="Twitter">𝕏</a>
+        <a class="soc" href="#" title="Instagram">ig</a>
+        <a class="soc" href="#" title="YouTube">yt</a>
+        <a class="soc" href="#" title="TikTok">tk</a>
+        <a class="soc" href="#" title="LinkedIn">in</a>
+      </div>
+    </div>
+    <div class="f-col">
+      <h4>Product</h4>
+      <ul>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#specs">Specifications</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Press Kit</a></li>
+        <li><a href="#">Partners</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#">Help Center</a></li>
+        <li><a href="#">Warranty</a></li>
+        <li><a href="#">Returns</a></li>
+        <li><a href="mailto:hello@novafit.io">hello@novafit.io</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2025 NovaFit Technologies. All rights reserved.</span>
+    <div class="footer-legal">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Use</a>
+      <a href="#">Cookie Policy</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Scroll reveal
+const revEls = document.querySelectorAll('.reveal');
+const obs = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 85);
+    }
+  });
+}, { threshold: 0.07 });
+revEls.forEach(el => obs.observe(el));
+
+// Stagger child cards
+document.querySelectorAll('.feat-card,.smart-card,.review-card,.price-card,.metric-card').forEach((el, i) => {
+  el.style.transitionDelay = `${i * 0.065}s`;
+});
+
+// Nav darken on scroll
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('topnav');
+  nav.style.background = window.scrollY > 60
+    ? 'rgba(8,9,12,0.98)'
+    : 'rgba(8,9,12,0.82)';
+});
+</script>
+</body>
+</html>
