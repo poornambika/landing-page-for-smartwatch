@@ -1,27 +1,33 @@
-# ⌚ NovaFit Smartwatch Landing Page
+# ⌚ Smartwatch Product Landing Page
 
 ## 🚀 Project Overview
 
-NovaFit is a modern and responsive **product landing page** designed for a fictional smartwatch brand. The website showcases the smartwatch features, specifications, health tracking capabilities, and pricing plans in an attractive and interactive layout.
+This project is a **modern smartwatch product landing page** designed to showcase a fictional smartwatch product. The website presents product features, health tracking capabilities, specifications, pricing plans, and product images in an attractive and interactive layout.
 
-The main goal of this project is to create a **visually appealing and user-friendly product showcase website** using modern web design techniques. The page includes smooth animations, responsive layouts, and structured sections that help users easily explore the product.
+The landing page is designed with a **futuristic UI style**, smooth animations, and a responsive layout to provide a visually engaging user experience.
+
+---
+
+## 🌐 Live Demo
+
+You can view the project here:
+
+🔗 https://poornambika.github.io/Kodbud-landing-page-for-smartwatch/
 
 ---
 
 ## ✨ Features
 
-* 🎨 Modern and responsive landing page design
-* 🔗 Smooth scrolling navigation
-* ⚡ Animated UI components
-* ⌚ Product feature showcase
-* ❤️ Health tracking information section
-* 📱 Smart connectivity features
+* ⌚ Smartwatch product showcase
+* 🎨 Modern UI design with animations
+* 📱 Fully responsive layout
+* ❤️ Health tracking section
+* 🧠 Smart features section
 * ⭐ Customer reviews section
 * 📊 Product specifications table
-* 🖼️ Image gallery
+* 🖼️ Product gallery
 * 💰 Pricing plans
 * 📧 Newsletter subscription section
-* 🖱️ Interactive buttons and hover effects
 
 ---
 
@@ -46,26 +52,30 @@ The landing page includes the following sections:
 * 📱 Smart Features Section
 * ⭐ User Reviews
 * 📋 Product Specifications
-* 🖼️ Image Gallery
+* 🖼️ Product Gallery
 * 💰 Pricing Plans
 * 📧 Newsletter Subscription
 * 📌 Footer
-
-Each section is designed to highlight different aspects of the **NovaFit smartwatch** and provide a smooth browsing experience.
 
 ---
 
 ## 🎨 Design Highlights
 
-The website uses a **futuristic UI design** with neon accent colors, dark theme interface, animated cards, and smooth reveal effects while scrolling. The layout is responsive and adapts to different screen sizes including mobile devices.
+The website uses a **dark-themed futuristic design** with neon accent colors, animated UI components, hover effects, and smooth scrolling interactions. The layout adapts to different screen sizes including mobile devices.
 
 ---
 
 ## 🎯 Purpose
 
-This project demonstrates **front-end web development skills**, including responsive design, UI layout structuring, styling with CSS, and adding interactive behavior using JavaScript.
+This project demonstrates **frontend web development skills**, including:
+
+* Responsive web design
+* Modern UI layout creation
+* CSS animations and styling
+* Interactive web components using JavaScript
 
 ---
 
 ## 👩‍💻 Author
-Poornambika
+
+**Poornambika**
